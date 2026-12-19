@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f3f1">
+  <title>关于本站 — 数码派</title>
+  <meta name="description" content="关于数码派：一个人的数码体验记录站，记录定位、页面功能、技术说明与后续计划。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-name">数码派</span>
+        <span class="brand-slogan">记录真实的数码生活</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav-links" id="navMenu">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="articles.html">文章</a>
+        <a class="nav-link" href="about.html">关于本站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="about">
+      <h1>关于本站</h1>
+      <p class="lead">你好，我是阿泽。这里是我的个人数码体验记录站——只写自己真正用过一段时间的东西。</p>
+
+      <h2>这个站是做什么的</h2>
+      <p>做了十年数码内容，从论坛写帖到公众号，再到现在这个小站。我不喜欢厂商通稿，也不爱做参数党。这里每篇都是我自己买来、用了一段时间之后的真实感受——好用就推荐，有坑就直说。</p>
+      <p>站点定位是<span class="tag-inline">个人体验记录</span>，不是资讯聚合，也不是跑分数据库。所以你在这里看不到热搜榜、网友热议搬运和实时点赞数——那些在旧版里有，新版先收起来，等页面稳定后再决定要不要恢复。</p>
+
+      <h2>现在有哪些页面</h2>
+      <p>第一版只有四个页面，刻意做轻：</p>
+      <ul>
+        <li><strong>首页</strong>：精选文章（一大两小）+ 分类浏览入口 + 站点简介。</li>
+        <li><strong>文章</strong>：全部文章列表，支持按分类筛选和关键词搜索。</li>
+        <li><strong>文章详情</strong>：限宽居中的正文排版 + 相关推荐。</li>
+        <li><strong>关于本站</strong>：就是你现在看的这一页。</li>
+      </ul>
+      <p>热榜、评分、设备清单、碎片、现在、投稿等模块，第一版先不放进导航和首页，后续按需逐步恢复。</p>
+
+      <h2>分类说明</h2>
+      <p>目前内容归到五个分类：<span class="tag-inline">手机</span><span class="tag-inline">耳机</span><span class="tag-inline">平板</span><span class="tag-inline">电脑外设</span><span class="tag-inline">配件</span>。相机、游戏类内容第一版先并入「配件」，等相关内容多到 2–3 篇以上再考虑拆成独立分类。</p>
+
+      <h2>技术说明</h2>
+      <ul>
+        <li>纯静态：HTML + CSS + 原生 JavaScript，没有构建框架，打开即用。</li>
+        <li>部署于 GitHub Pages，所有页面、图片、样式、脚本均使用相对路径，可直接托管。</li>
+        <li>数据独立维护在 <code>js/data.js</code>，加文章只改这一个文件。</li>
+        <li>首版不做深色模式，也不接入云端点赞 / 评论 / 投稿（相关函数保留在旧版，未删除）。</li>
+      </ul>
+
+      <h2>关于示例内容</h2>
+      <p>目前站内的文章是从旧版精选迁移过来的 7 篇，作为新版的示例数据。其余旧文章暂未迁移，旧版根目录的文件、数据和图片都原样保留，没有删除。后续会逐步把更多内容搬过来，并补充新的体验记录。</p>
+
+      <h2>联系我</h2>
+      <p>想交流、纠错或者推荐产品，可以发邮件到 <a href="mailto:zhangcizhou010@163.com" style="color:var(--accent);">zhangcizhou010@163.com</a>。评论和投稿功能会在页面稳定后开放。</p>
+
+      <p style="margin-top:36px;"><a class="btn" href="index.html">← 回到首页</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="name">数码派</div>
+        <div class="slogan">记录真实的数码生活</div>
+      </div>
+      <div class="footer-note">纯静态站点 · HTML + CSS + 原生 JS · 部署于 GitHub Pages<br>© 2019–2026 数码派</div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () { afterRender(); });
+  </script>
+</body>
+</html>
