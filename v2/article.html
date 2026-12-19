@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f3f1">
+  <title>文章 — 数码派</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-name">数码派</span>
+        <span class="brand-slogan">记录真实的数码生活</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav-links" id="navMenu">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="articles.html">文章</a>
+        <a class="nav-link" href="about.html">关于本站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 正文由 JS 渲染 -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="name">数码派</div>
+        <div class="slogan">记录真实的数码生活</div>
+      </div>
+      <div class="footer-note">纯静态站点 · HTML + CSS + 原生 JS · 部署于 GitHub Pages<br>© 2019–2026 数码派</div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    /* 文章详情：面包屑 / 标题 / 封面 / 正文 / 相关推荐 */
+    document.addEventListener('DOMContentLoaded', function () {
+      var main = $('main');
+      var id = queryParam('id');
+      var a = getArticleById(id);
+
+      if (!a) {
+        main.innerHTML = '<section class="section"><div class="container" style="text-align:center;padding:60px 0;">'
+          + '<h1 style="font-size:28px;">文章不存在</h1>'
+          + '<p style="color:var(--text-2);margin-top:12px;">可能链接有误，或这篇文章还没有迁移到新版。</p>'
+          + '<p style="margin-top:20px;"><a class="btn btn-primary" href="articles.html">返回文章列表</a></p>'
+          + '</div></section>';
+        return;
+      }
+
+      document.title = a.title + ' — 数码派';
+
+      var related = getRelated(a, 3).map(articleCardHtml).join('');
+
+      main.innerHTML =
+        '<article>'
+        + '<div class="article-hero container">'
+        +   '<nav class="breadcrumb" aria-label="面包屑">'
+        +     '<a href="index.html">首页</a><span>/</span>'
+        +     '<a href="articles.html?category=' + encodeURIComponent(a.category) + '">' + escapeHtml(a.category) + '</a><span>/</span>'
+        +     '<span>正文</span>'
+        +   '</nav>'
+        +   '<div class="article-head">'
+        +     '<span class="article-cat">' + escapeHtml(a.category) + '</span>'
+        +     '<h1>' + escapeHtml(a.title) + '</h1>'
+        +     '<div class="article-meta">'
+        +       '<time>' + formatDate(a.date) + '</time>'
+        +       '<span class="dot">·</span>'
+        +       '<span>作者：' + escapeHtml(SITE.author) + '</span>'
+        +     '</div>'
+        +   '</div>'
+        +   '<figure class="article-cover">'
+        +     '<img src="' + a.cover + '" alt="' + escapeHtml(a.title) + '" onerror="this.onerror=null;this.src=imgFallback(\'文章配图\')">'
+        +   '</figure>'
+        + '</div>'
+        + '<div class="prose">' + renderArticleContent(a.content) + '</div>'
+        + '<div class="container"><div class="comment-placeholder">评论功能正在整理中，后续开放。想交流可以在「关于本站」找到我的联系方式。</div></div>'
+        + '</article>'
+        + '<section class="section related">'
+        +   '<h2>相关推荐</h2>'
+        +   '<div class="related-grid">' + related + '</div>'
+        +   '<a class="back-link" href="articles.html">← 返回文章列表</a>'
+        + '</section>';
+
+      afterRender();
+    });
+  </script>
+</body>
+</html>
