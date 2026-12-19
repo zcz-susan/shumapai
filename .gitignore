@@ -6,6 +6,7 @@ Desktop.ini
 # Editor
 .vscode/
 .idea/
+.trae-html-share-packages/
 *.swp
 *.swo
 
