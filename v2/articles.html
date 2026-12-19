@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f3f1">
+  <title>全部文章 — 数码派</title>
+  <meta name="description" content="数码派的全部文章，可按分类筛选或关键词搜索。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-name">数码派</span>
+        <span class="brand-slogan">记录真实的数码生活</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav-links" id="navMenu">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="articles.html">文章</a>
+        <a class="nav-link" href="about.html">关于本站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h1 style="font-size:var(--fs-section);">全部文章</h1>
+          <p>按分类筛选，或直接搜索标题、摘要与标签。</p>
+        </div>
+
+        <!-- 筛选 + 搜索 -->
+        <div class="list-toolbar">
+          <div class="chips" id="chips"></div>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="search" id="searchInput" placeholder="搜索文章…" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="list-meta" id="listMeta"></div>
+        <div class="card-grid" id="cardGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="name">数码派</div>
+        <div class="slogan">记录真实的数码生活</div>
+      </div>
+      <div class="footer-note">纯静态站点 · HTML + CSS + 原生 JS · 部署于 GitHub Pages<br>© 2019–2026 数码派</div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    /* 文章列表：分类筛选 + 关键词搜索（URL 同步，可分享） */
+    document.addEventListener('DOMContentLoaded', function () {
+      var state = { category: queryParam('category'), q: queryParam('q').trim() };
+      var chipsEl = $('chips'), gridEl = $('cardGrid'), metaEl = $('listMeta'), inputEl = $('searchInput');
+      if (state.q) inputEl.value = state.q;
+
+      function syncUrl() {
+        var p = new URLSearchParams();
+        if (state.category) p.set('category', state.category);
+        if (state.q) p.set('q', state.q);
+        var qs = p.toString();
+        history.replaceState(null, '', 'articles.html' + (qs ? '?' + qs : ''));
+      }
+
+      function renderChips() {
+        var items = [{ name: '全部', val: '' }].concat(CATEGORIES.map(function (c) { return { name: c.name, val: c.name }; }));
+        chipsEl.innerHTML = items.map(function (it) {
+          var active = (it.val === state.category) ? ' active' : '';
+          return '<button type="button" class="chip' + active + '" data-val="' + escapeHtml(it.val) + '">' + escapeHtml(it.name) + '</button>';
+        }).join('');
+      }
+
+      function matches(a) {
+        if (state.category && a.category !== state.category) return false;
+        if (state.q) {
+          var kw = state.q.toLowerCase();
+          var hay = (a.title + ' ' + a.excerpt + ' ' + a.tags.join(' ') + ' ' + a.category).toLowerCase();
+          if (hay.indexOf(kw) === -1) return false;
+        }
+        return true;
+      }
+
+      function renderList() {
+        var list = articlesSortedByDate().filter(matches);
+        var parts = [];
+        parts.push('共 ' + list.length + ' 篇');
+        if (state.category) parts.push('分类：' + state.category);
+        if (state.q) parts.push('搜索：' + state.q);
+        metaEl.textContent = parts.join(' · ');
+
+        if (!list.length) {
+          gridEl.innerHTML = '';
+          var empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>'
+            + '<p>没有找到匹配的文章。</p>'
+            + '<p style="margin-top:8px;"><a href="articles.html">清除筛选，查看全部 →</a></p>';
+          gridEl.parentNode.appendChild(empty);
+          // 清掉上一次残留的空状态
+          var old = gridEl.parentNode.querySelector('.empty-state');
+          return;
+        }
+        // 移除可能存在的空状态
+        var stale = gridEl.parentNode.querySelector('.empty-state');
+        if (stale) stale.remove();
+        gridEl.innerHTML = list.map(articleCardHtml).join('');
+      }
+
+      function rerender() { renderChips(); renderList(); afterRender(); }
+
+      chipsEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.chip');
+        if (!btn) return;
+        state.category = btn.getAttribute('data-val') || '';
+        syncUrl(); rerender();
+      });
+
+      inputEl.addEventListener('input', debounce(function () {
+        state.q = inputEl.value.trim();
+        syncUrl(); renderList(); afterRender();
+      }, 250));
+
+      rerender();
+    });
+  </script>
+</body>
+</html>
