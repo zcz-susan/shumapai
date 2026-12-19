@@ -1606,3 +1606,109 @@ a.now-item-text:hover { color: var(--c-primary-strong); }
   .bit-item::before, .bit-item::after { display: none; }
   .bit-time { flex-direction: row; gap: 12px; text-align: left; }
 }
+
+/* ==========================================================================
+   二十、无障碍与排版收尾（2026-11 诊断轮）
+   ========================================================================== */
+
+/* 键盘焦点环：只在用 Tab 键导航时出现，鼠标点击不会触发（:focus-visible 特性）。
+   之前全站只有「跳到主要内容」链接有焦点样式，键盘用户 Tab 到导航/按钮时看不到位置。 */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--c-primary-strong);
+  outline-offset: 3px;
+}
+
+/* 表单输入框已有自己的 focus 发光，这里只补一个更清晰的描边，避免两套样式打架 */
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--c-primary-strong);
+  outline-offset: 1px;
+}
+
+/* 标题折行：避免最后一行只剩一两个字（平衡每行长度） */
+h1, h2, h3, h4,
+.page-head h1,
+.section-head h2,
+.article-header h1,
+.now-title {
+  text-wrap: balance;
+}
+
+/* 正文折行：不做行平衡，只避免孤字，长段落读起来更顺 */
+p, li, figcaption, blockquote {
+  text-wrap: pretty;
+}
+
+/* ---------------------- 404 页面 ---------------------- */
+/* 404 页需要「不慌张」的观感：大号数字弱化、说明清楚、两个明确出口 */
+.notfound {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 104px 0 120px;
+  text-align: center;
+}
+.notfound-code {
+  font-size: clamp(64px, 12vw, 104px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  /* 数字本身虚化，把注意力留给下面的说明文字 */
+  color: var(--text-3);
+  opacity: 0.35;
+}
+.notfound h1 {
+  margin-top: 20px;
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.notfound-desc {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text-2);
+}
+.notfound-actions {
+  display: flex; justify-content: center; flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+/* 搜索框：沿用导航搜索框的观感，但拉到正文宽度 */
+.notfound-search {
+  display: flex;
+  max-width: 360px;
+  margin: 36px auto 0;
+}
+.notfound-search input {
+  flex: 1; min-width: 0;
+  height: 40px; padding: 0 16px;
+  border: 1px solid var(--border-strong);
+  border-right: none;
+  border-radius: 999px 0 0 999px;
+  background: var(--card);
+  color: var(--text); font-size: 14px; font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s var(--ease);
+}
+.notfound-search input:focus { border-color: var(--c-primary-strong); }
+.notfound-search .nav-search-btn {
+  height: 40px;
+  border-radius: 0 999px 999px 0;
+}
+.notfound-hint {
+  margin-top: 24px;
+  font-size: 13.5px;
+  color: var(--text-3);
+}
+.notfound-hint a { color: var(--c-primary-strong); }
+.notfound-hint a:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .notfound { padding: 64px 0 88px; }
+  .notfound-actions .btn { flex: 1; justify-content: center; }
+}
