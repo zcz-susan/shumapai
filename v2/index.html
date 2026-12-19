@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f3f1">
+  <title>数码派 — 记录真实的数码生活</title>
+  <meta name="description" content="数码派是个人数码体验记录站，只写自己真正用过一段时间的产品——好用就推荐，有坑就直说。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 顶部导航（玻璃效果） -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-name">数码派</span>
+        <span class="brand-slogan">记录真实的数码生活</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav-links" id="navMenu">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="articles.html">文章</a>
+        <a class="nav-link" href="about.html">关于本站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <span class="hero-eyebrow">个人数码体验记录</span>
+        <h1>真实用过，才写下来。</h1>
+        <p class="hero-sub">这里没有厂商通稿，也不做参数党。每一篇都是自己买来、用了一段时间之后的真实感受——好用就推荐，有坑就直说。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="articles.html">浏览全部文章</a>
+          <a class="btn" href="about.html">关于本站</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 精选：一大两小（玻璃面板） -->
+    <section class="section" style="padding-top:8px;">
+      <div class="container">
+        <div class="featured-panel">
+          <div class="featured-grid" id="featuredGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分类浏览 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>按分类浏览</h2>
+          <p>手机、耳机、平板、电脑外设、配件——挑你感兴趣的看。</p>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+    </section>
+
+    <!-- 关于本站摘要 -->
+    <section class="section">
+      <div class="container" style="max-width:760px;">
+        <div class="section-head">
+          <h2>关于这个小站</h2>
+        </div>
+        <p style="color:var(--text-2);font-size:17px;line-height:1.8;">
+          做了十年数码内容，从论坛写帖到公众号，再到现在这个小站。我不喜欢厂商通稿，也不爱做参数党——
+          这里每篇都是自己买来、用了一段时间之后的真实感受。第一版先放几篇精选长文，点赞、评论、投稿等功能会在页面稳定后逐步恢复。
+        </p>
+        <p style="margin-top:18px;"><a class="btn" href="about.html">了解更多 →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="name">数码派</div>
+        <div class="slogan">记录真实的数码生活</div>
+      </div>
+      <div class="footer-note">纯静态站点 · HTML + CSS + 原生 JS · 部署于 GitHub Pages<br>© 2019–2026 数码派</div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    /* 首页渲染：精选一大两小 + 分类卡片 */
+    document.addEventListener('DOMContentLoaded', function () {
+      var grid = $('featuredGrid');
+      if (grid) {
+        var feats = ARTICLES.filter(function (a) { return a.featured; });
+        grid.innerHTML = feats.map(function (a, i) {
+          var html = articleCardHtml(a);
+          if (i === 0) html = html.replace('class="card"', 'class="card card--lg"');
+          return html;
+        }).join('');
+      }
+
+      var catBox = $('catGrid');
+      if (catBox) {
+        catBox.innerHTML = CATEGORIES.map(function (c) {
+          var n = ARTICLES.filter(function (a) { return a.category === c.name; }).length;
+          return '<a class="cat-card" href="articles.html?category=' + encodeURIComponent(c.name) + '">'
+            + '<h3>' + escapeHtml(c.name) + ' <span class="cat-count">' + n + ' 篇</span></h3>'
+            + '<p>' + escapeHtml(c.desc) + '</p></a>';
+        }).join('');
+      }
+
+      afterRender();
+    });
+  </script>
+</body>
+</html>
