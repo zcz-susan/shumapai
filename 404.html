@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面走丢了 · 数码派</title>
+  <meta name="description" content="这个地址没有找到内容，回到首页或搜索一下你想看的文章。">
+  <!-- 404 页不需要被搜索引擎收录 -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0d14">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2335618f'/%3E%3Cpath d='M5 16h5l3-7 3 14 3-11 2 4h6' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    /* 主题初始化：默认深色，与全站一致，避免刷新时闪白 */
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', saved || 'dark');
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261119a">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h4l2.5-6L13 17.5l2.5-8L17.5 12H21" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span id="siteName">数码派</span>
+      </a>
+      <button class="icon-btn nav-toggle" id="navToggle" aria-label="打开菜单" aria-controls="navMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav class="nav-menu" id="navMenu">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="articles.html">文章</a>
+        <a class="nav-link" href="hot.html">热榜</a>
+        <a class="nav-link" href="rate.html">评分</a>
+        <a class="nav-link" href="devices.html">设备清单</a>
+        <a class="nav-link" href="about.html">关于我</a>
+        <a class="nav-link" href="now.html">现在</a>
+        <a class="nav-link" href="submit.html">投稿/反馈</a>
+      </nav>
+      <div class="nav-search">
+        <input type="search" id="navSearchInput" placeholder="搜索文章…" aria-label="搜索文章">
+        <button class="nav-search-btn" id="navSearchBtn">搜索</button>
+      </div>
+      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="切换到浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8z"/></svg></button>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <section class="notfound">
+      <p class="notfound-code">404</p>
+      <h1>这个页面不在了</h1>
+      <p class="notfound-desc">
+        地址可能打错了，也可能是旧链接失效了。站内的文章都还在，换个入口试试。
+      </p>
+      <div class="notfound-actions">
+        <a class="btn btn-primary" href="index.html">回首页</a>
+        <a class="btn" href="articles.html">看全部文章</a>
+      </div>
+      <div class="notfound-search">
+        <input type="search" id="notFoundSearch" placeholder="或者直接搜你想看的…" aria-label="搜索文章">
+        <button class="nav-search-btn" id="notFoundSearchBtn">搜索</button>
+      </div>
+      <p class="notfound-hint">
+        如果确定这个链接本该有内容，欢迎 <a href="submit.html">反馈给我</a>。
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© <span id="footerYear"></span> 数码派 · 记录真实的数码生活</p>
+        <p>使用 HTML + CSS + JavaScript 手工打造 · 无广告 · 纯静态</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js?v=20261119a"></script>
+  <script>
+    /* 404 页专用：站内搜索跳转到文章列表页的搜索参数 */
+    (function () {
+      var input = document.getElementById('notFoundSearch');
+      var btn = document.getElementById('notFoundSearchBtn');
+      if (!input || !btn) return;
+      function go() {
+        var kw = input.value.trim();
+        location.href = 'articles.html' + (kw ? '?q=' + encodeURIComponent(kw) : '');
+      }
+      btn.addEventListener('click', go);
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') go();
+      });
+    })();
+  </script>
+</body>
+</html>
